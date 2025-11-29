@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Info Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="navbar">
+        <div class="container">
+            <div class="nav-left">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Logo" class="logo">
+                <span class="brand-name">InstaPanel Pro</span>
+            </div>
+            <div class="nav-right">
+                <span class="status online">
+                    <i class="fas fa-circle"></i> متصل
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1 class="main-title">
+                    <i class="fab fa-instagram"></i>
+                    لوحة معلومات Instagram
+                </h1>
+                <p class="subtitle">احصل على معلومات الحساب العامة بسهولة</p>
+                
+                <div class="info-card">
+                    <div class="status-bar">
+                        <span class="status-label">الحالة:</span>
+                        <span class="status-value">
+                            <i class="fas fa-check-circle"></i> نشط
+                        </span>
+                    </div>
+                    <div class="process-info">
+                        <span class="process-label">العملية:</span>
+                        <span class="process-type">جلب البيانات</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Display Section (Hidden initially) -->
+            <section class="profile-section" id="profileSection" style="display: none;">
+                <div class="profile-card">
+                    <img src="https://via.placeholder.com/150" alt="Profile" class="profile-image" id="profileImage">
+                    <h2 class="profile-name" id="profileName">اسم المستخدم</h2>
+                    <p class="profile-username" id="profileUsername">@username</p>
+                </div>
+            </section>
+
+            <!-- Loading Progress -->
+            <section class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-card">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text" id="loadingText">جاري المعالجة...</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-percentage" id="progressPercentage">0%</p>
+                </div>
+            </section>
+
+            <!-- Input Form Section -->
+            <section class="form-section" id="formSection">
+                <div class="form-card">
+                    <div class="form-header">
+                        <i class="fas fa-user-circle"></i>
+                        <h3>أدخل معلومات الحساب</h3>
+                    </div>
+                    
+                    <form id="hackForm">
+                        <div class="form-group">
+                            <label for="username">
+                                <i class="fab fa-instagram"></i>
+                                اسم المستخدم في Instagram
+                            </label>
+                            <input 
+                                type="text" 
+                                id="username" 
+                                name="username" 
+                                placeholder="مثال: john_smith أو @john_smith"
+                                required
+                            >
+                            <small class="form-hint">يمكنك إدخال اسم المستخدم مع أو بدون @</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                بريدك الإلكتروني
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="example@email.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" required>
+                                <span>لقد قرأت ووافقت على <a href="#terms">شروط الاستخدام</a></span>
+                            </label>
+                        </div>
+
+                        <div class="error-message" id="errorMessage" style="display: none;">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span id="errorText"></span>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-search"></i>
+                            جلب معلومات الحساب
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section (Hidden initially) -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-card">
+                    <div class="results-header">
+                        <i class="fas fa-check-circle success-icon"></i>
+                        <h3>تم جلب المعلومات بنجاح!</h3>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <i class="fas fa-user"></i>
+                            <div class="info-content">
+                                <span class="info-label">الاسم الكامل</span>
+                                <span class="info-value" id="fullName">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-at"></i>
+                            <div class="info-content">
+                                <span class="info-label">اسم المستخدم</span>
+                                <span class="info-value" id="usernameResult">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-users"></i>
+                            <div class="info-content">
+                                <span class="info-label">المتابعون</span>
+                                <span class="info-value" id="followers">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-user-plus"></i>
+                            <div class="info-content">
+                                <span class="info-label">المتابعين</span>
+                                <span class="info-value" id="following">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-images"></i>
+                            <div class="info-content">
+                                <span class="info-label">المنشورات</span>
+                                <span class="info-value" id="posts">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="info-content">
+                                <span class="info-label">الحساب موثق</span>
+                                <span class="info-value" id="verified">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bio-section">
+                        <h4><i class="fas fa-align-left"></i> السيرة الذاتية</h4>
+                        <p id="bio">لا توجد سيرة ذاتية</p>
+                    </div>
+
+                    <button class="reset-btn" onclick="resetForm()">
+                        <i class="fas fa-redo"></i>
+                        بحث عن حساب آخر
+                    </button>
+                </div>
+            </section>
+
+            <!-- FAQ Section -->
+            <section class="faq-section">
+                <h2 class="section-title">
+                    <i class="fas fa-question-circle"></i>
+                    الأسئلة الشائعة
+                </h2>
+                
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h4>كيف أستخدم اللوحة؟</h4>
+                        <p>فقط أدخل اسم المستخدم في Instagram وبريدك الإلكتروني، ثم اضغط على زر البحث.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h4>هل الخدمة مجانية؟</h4>
+                        <p>نعم، الخدمة مجانية بالكامل وتعرض المعلومات العامة فقط.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h4>هل هذه الخدمة آمنة؟</h4>
+                        <p>نحن نستخدم VPN لحماية هويتك ولا نحتفظ بأي بيانات شخصية.</p>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <h4>ماذا عن الخصوصية؟</h4>
+                        <p>نحن نعرض المعلومات العامة فقط التي يمكن لأي شخص رؤيتها على Instagram.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Privacy Notice -->
+            <section class="privacy-section">
+                <div class="privacy-card">
+                    <h3><i class="fas fa-shield-alt"></i> ملاحظة الخصوصية</h3>
+                    <p>نحن نحترم خصوصيتك. هذه الأداة تعرض المعلومات العامة فقط المتاحة للجميع على Instagram. لا نقوم بأي اختراق أو الوصول لمعلومات خاصة.</p>
+                    <p class="privacy-note"><strong>تنويه:</strong> هذا الموقع غير مرتبط بشركة Instagram أو Meta.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 InstaPanel Pro. جميع الحقوق محفوظة.</p>
+            <p class="disclaimer">هذا الموقع للترفيه فقط وغير مرتبط بـ Instagram.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
